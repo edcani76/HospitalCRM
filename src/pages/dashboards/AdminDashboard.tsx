@@ -5,7 +5,8 @@ import PageHeader from '@/components/ui/PageHeader';
 import StatsCard from '@/components/ui/StatsCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { User, Calendar, Receipt, ChartBar, Pill, CreditCard } from 'lucide-react';
-import { dashboardStats, patients, appointments } from '@/data/sampleData';
+import { dashboardStats, patients, appointments, invoices, medicines } from '@/data/sampleData';
+import NeedsYou from '@/components/ui/NeedsYou';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
 
 const AdminDashboard: React.FC = () => {
@@ -16,6 +17,9 @@ const AdminDashboard: React.FC = () => {
   // Active and inactive patients
   const activePatients = patients.filter(p => p.status === 'active').length;
   const inactivePatients = patients.filter(p => p.status === 'inactive').length;
+  const overdueInvoices = invoices.filter(i => i.status === 'overdue');
+  const pendingInvoices = invoices.filter(i => i.status === 'pending');
+  const lowStock = medicines.filter(m => m.stock !== undefined && m.stock < 50);
   
   return (
     <>
@@ -24,27 +28,38 @@ const AdminDashboard: React.FC = () => {
         subtitle="Welcome to the VitaCare Medical System"
       />
       
+      <NeedsYou roleLabel="Admin" items={[
+        { label: 'Pending lab reports', count: dashboardStats.pendingLabReports, detail: 'Reports waiting to be completed', href: '/lab-reports', severity: 'medium' },
+        { label: 'Overdue invoices', count: overdueInvoices.length, detail: `$${overdueInvoices.reduce((s,i)=>s+i.total,0).toLocaleString()} overdue`, href: '/billing', severity: 'high' },
+        { label: 'Pending invoices', count: pendingInvoices.length, detail: 'Awaiting payment', href: '/billing', severity: 'medium' },
+        { label: 'Low-stock medicines', count: lowStock.length, detail: 'Below 50 units in stock', href: '/pharmacy', severity: 'medium' },
+      ]} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatsCard
           title="Total Patients"
+          href="/patients"
           value={dashboardStats.totalPatients}
           icon={User}
           trend={{ value: 12, isPositive: true }}
         />
         <StatsCard
           title="Appointments Today"
+          href="/appointments"
           value={dashboardStats.appointmentsToday}
           icon={Calendar}
           trend={{ value: 5, isPositive: true }}
         />
         <StatsCard
           title="Pending Lab Reports"
+          href="/lab-reports"
+          attention={dashboardStats.pendingLabReports > 0 ? "Needs action" : undefined}
           value={dashboardStats.pendingLabReports}
           icon={Receipt}
           trend={{ value: 3, isPositive: false }}
         />
         <StatsCard
           title="Monthly Revenue"
+          href="/billing"
           value={`$${dashboardStats.revenue.monthly.toLocaleString()}`}
           icon={CreditCard}
           trend={{ value: 8, isPositive: true }}

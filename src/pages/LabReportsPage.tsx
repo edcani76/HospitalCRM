@@ -377,7 +377,7 @@ export default function LabReportsPage() {
             </Button>
           </div>
           <div className="overflow-x-auto w-full">
-            <table className="w-full text-left border-separate min-w-[640px]">
+            <table className="w-full text-left border-separate min-w-[640px] responsive-cards">
               <thead>
                 <tr>
                   <th className="py-3 px-4 bg-gray-50">Report ID</th>
@@ -391,11 +391,11 @@ export default function LabReportsPage() {
               </thead>
               <tbody>
                 {reports.map((report) => (
-                  <tr key={report.id} className="border-t hover:bg-gray-50 transition">
-                    <td className="py-2 px-4">{report.id}</td>
-                    <td className="py-2 px-4">{report.patientName}</td>
-                    <td className="py-2 px-4">{report.test}</td>
-                    <td className="py-2 px-4">{report.date}</td>
+                  <tr key={report.id} className={`border-t hover:bg-gray-50 transition ${report.status !== "Complete" ? "bg-amber-50 dark:bg-amber-950/20" : ""}`}>
+                    <td data-label="Report" className="py-2 px-4">{report.id}</td>
+                    <td data-label="Patient" className="py-2 px-4">{report.patientName}</td>
+                    <td data-label="Test" className="py-2 px-4">{report.test}</td>
+                    <td data-label="Date" className="py-2 px-4">{report.date}</td>
                     <td className="py-2 px-4">
                       <Select
                         value={report.status}

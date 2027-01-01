@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { User, Calendar, FileText, Clock } from 'lucide-react';
 import { appointments, patients } from '@/data/sampleData';
 import { useAuth } from '@/contexts/AuthContext';
+import NeedsYou from '@/components/ui/NeedsYou';
 
 const DoctorDashboard: React.FC = () => {
   const { authState } = useAuth();
@@ -28,24 +29,33 @@ const DoctorDashboard: React.FC = () => {
         subtitle={`Welcome, ${authState.user?.name}`}
       />
       
+      <NeedsYou roleLabel="Doctor" items={[
+        { label: "Today's appointments", count: todayAppointments.length, detail: 'Scheduled for today', href: '/appointments', severity: 'medium' },
+        { label: 'Upcoming scheduled', count: upcomingAppointments.length, detail: 'Confirmed upcoming visits', href: '/appointments', severity: 'low' },
+      ]} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatsCard
           title="My Patients"
+          href="/patients"
           value={doctorAppointments.length}
           icon={User}
         />
         <StatsCard
           title="Today's Appointments"
+          href="/appointments"
           value={todayAppointments.length}
           icon={Calendar}
         />
         <StatsCard
           title="Pending Reports"
+          href="/lab-reports"
+          attention="Needs review"
           value={3}
           icon={FileText}
         />
         <StatsCard
           title="Next Appointment"
+          href="/appointments"
           value={upcomingAppointments.length > 0 ? upcomingAppointments[0].time : "None"}
           icon={Clock}
         />

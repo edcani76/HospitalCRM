@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Pill, ChartBar, FileText, AlertTriangle, Search } from 'lucide-react';
 import { medicines, prescriptions, patients } from '@/data/sampleData';
 import { useAuth } from '@/contexts/AuthContext';
+import NeedsYou from '@/components/ui/NeedsYou';
 
 const PharmacistDashboard: React.FC = () => {
   const { authState } = useAuth();
@@ -30,25 +31,34 @@ const PharmacistDashboard: React.FC = () => {
         subtitle={`Welcome, ${authState.user?.name}`}
       />
       
+      <NeedsYou roleLabel="Pharmacist" items={[
+        { label: 'Low-stock medicines', count: lowStockMedicines.length, detail: lowStockMedicines.slice(0,3).map(m=>m.name).join(', ') || 'Below threshold', href: '/pharmacy', severity: 'high' },
+        { label: 'Prescriptions today', count: prescriptions.filter(p => p.date === new Date().toISOString().split('T')[0]).length, detail: 'To dispense today', href: '/pharmacy', severity: 'medium' },
+      ]} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatsCard
           title="Total Medicines"
+          href="/pharmacy"
           value={medicines.length}
           icon={Pill}
         />
         <StatsCard
           title="Low Stock Items"
+          href="/pharmacy"
+          attention={lowStockMedicines.length > 0 ? "Reorder needed" : undefined}
           value={lowStockMedicines.length}
           icon={AlertTriangle}
           className={lowStockMedicines.length > 0 ? "border-l-4 border-yellow-500" : ""}
         />
         <StatsCard
           title="Prescriptions Today"
+          href="/pharmacy"
           value={prescriptions.filter(p => p.date === new Date().toISOString().split('T')[0]).length}
           icon={FileText}
         />
         <StatsCard
           title="Total Dispensed"
+          href="/pharmacy"
           value="187"
           icon={ChartBar}
         />

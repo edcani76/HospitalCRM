@@ -731,7 +731,7 @@ const handlePrint = (tab: string) => {
       {/* Tab Content Display */}
       <div>
         {tab === "medications" && (
-          <table className="w-full border border-gray-200 rounded">
+          <table className="w-full border border-gray-200 rounded responsive-cards">
             <thead>
               <tr>
                 <th className="border p-2">Prescribed ID</th>
@@ -755,7 +755,7 @@ const handlePrint = (tab: string) => {
           </table>
         )}
         {tab === "medical" && (
-          <table className="w-full border border-gray-200 rounded">
+          <table className="w-full border border-gray-200 rounded responsive-cards">
             <thead>
               <tr>
                 <th className="border p-2">Date</th>
@@ -777,7 +777,7 @@ const handlePrint = (tab: string) => {
           </table>
         )}
         {tab === "dental" && (
-          <table className="w-full border border-gray-200 rounded">
+          <table className="w-full border border-gray-200 rounded responsive-cards">
             <thead>
               <tr>
                 <th className="border p-2">Date</th>
@@ -799,7 +799,7 @@ const handlePrint = (tab: string) => {
           </table>
         )}
         {tab === "family" && (
-          <table className="w-full border border-gray-200 rounded">
+          <table className="w-full border border-gray-200 rounded responsive-cards">
             <thead>
               <tr>
                 <th className="border p-2">Relation</th>
@@ -819,7 +819,7 @@ const handlePrint = (tab: string) => {
           </table>
         )}
         {tab === "social" && (
-          <table className="w-full border border-gray-200 rounded">
+          <table className="w-full border border-gray-200 rounded responsive-cards">
             <thead>
               <tr>
                 <th className="border p-2">Habit</th>

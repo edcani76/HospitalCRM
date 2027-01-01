@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { User, Calendar, CreditCard, ChartBar } from 'lucide-react';
 import { appointments, patients, invoices } from '@/data/sampleData';
 import { useAuth } from '@/contexts/AuthContext';
+import NeedsYou from '@/components/ui/NeedsYou';
 
 const StaffDashboard: React.FC = () => {
   const { authState } = useAuth();
@@ -19,6 +20,7 @@ const StaffDashboard: React.FC = () => {
   // Calculate pending invoices
   const pendingInvoices = invoices.filter(inv => inv.status === 'pending');
   const totalPendingAmount = pendingInvoices.reduce((sum, inv) => sum + inv.total, 0);
+  const overdueInvoices = invoices.filter(inv => inv.status === 'overdue');
   
   return (
     <>
@@ -27,24 +29,34 @@ const StaffDashboard: React.FC = () => {
         subtitle={`Welcome, ${authState.user?.name}`}
       />
       
+      <NeedsYou roleLabel="Staff" items={[
+        { label: "Today's appointments", count: todayAppointments.length, detail: 'Check-ins expected today', href: '/appointments', severity: 'medium' },
+        { label: 'Pending invoices', count: pendingInvoices.length, detail: `$${totalPendingAmount.toLocaleString()} awaiting payment`, href: '/billing', severity: 'medium' },
+        { label: 'Overdue invoices', count: overdueInvoices.length, detail: 'Past due — follow up', href: '/billing', severity: 'high' },
+      ]} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatsCard
           title="Total Patients"
+          href="/patients"
           value={patients.length}
           icon={User}
         />
         <StatsCard
           title="Today's Appointments"
+          href="/appointments"
           value={todayAppointments.length}
           icon={Calendar}
         />
         <StatsCard
           title="Pending Invoices"
+          href="/billing"
+          attention={pendingInvoices.length > 0 ? "Needs follow-up" : undefined}
           value={pendingInvoices.length}
           icon={CreditCard}
         />
         <StatsCard
           title="Pending Amount"
+          href="/billing"
           value={`$${totalPendingAmount.toLocaleString()}`}
           icon={ChartBar}
         />

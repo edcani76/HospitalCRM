@@ -648,7 +648,7 @@ const BillingPage = () => {
       <PageHeader title="Medical Billing & Invoicing" subtitle="Comprehensive medical billing system with GST compliance." />
       
       <div className="bg-white rounded-lg p-6 shadow">
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex flex-wrap gap-2 justify-between items-center mb-4">
           <span className="text-lg font-semibold">Medical Invoices</span>
           
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -1079,7 +1079,7 @@ const BillingPage = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left rounded">
+          <table className="w-full text-left rounded responsive-cards">
             <thead>
               <tr className="bg-gray-50">
                 <th className="py-3 px-4 font-semibold">Invoice ID</th>
@@ -1094,14 +1094,14 @@ const BillingPage = () => {
             <tbody>
               {bills.map((bill) => (
                 <tr key={bill.id} className="border-t hover:bg-gray-50">
-                  <td className="py-3 px-4 font-mono">{bill.id}</td>
-                  <td className="py-3 px-4">{bill.patient.fullName}</td>
-                  <td className="py-3 px-4 font-semibold">₹{bill.total.toFixed(2)}</td>
-                  <td className="py-3 px-4">
-                    <Badge variant={bill.status === "Paid" ? "default" : "secondary"}>{bill.status}</Badge>
+                  <td data-label="Invoice" className="py-3 px-4 font-mono">{bill.id}</td>
+                  <td data-label="Patient" className="py-3 px-4">{bill.patient.fullName}</td>
+                  <td data-label="Amount" className="py-3 px-4 font-semibold">₹{bill.total.toFixed(2)}</td>
+                  <td data-label="Status" className="py-3 px-4">
+                    <Badge variant={bill.status === "Paid" ? "default" : "secondary"}>{bill.status}</Badge>{bill.status !== "Paid" && <Badge className="ml-2 bg-amber-100 text-amber-800 hover:bg-amber-100">Needs action</Badge>}
                   </td>
-                  <td className="py-3 px-4">{bill.insurance.companyName}</td>
-                  <td className="py-3 px-4">{bill.invoiceDate}</td>
+                  <td data-label="Insurance" className="py-3 px-4">{bill.insurance.companyName}</td>
+                  <td data-label="Date" className="py-3 px-4">{bill.invoiceDate}</td>
                   <td className="py-3 px-4">
                     <div className="flex space-x-2">
                       <Button size="sm" variant="outline" onClick={() => handleView(bill)}>

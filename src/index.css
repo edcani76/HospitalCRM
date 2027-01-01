@@ -155,3 +155,24 @@
     .section-title { @apply text-lg mb-3; }
   }
 }
+
+/* Dashboard elements pass: mobile card tables + dark surfaces */
+@layer components {
+  @media (max-width: 767px) {
+    table.responsive-cards { min-width: 0 !important; }
+    table.responsive-cards thead { display: none; }
+    table.responsive-cards, table.responsive-cards tbody, table.responsive-cards tr, table.responsive-cards td { display: block; width: 100%; }
+    table.responsive-cards tr { @apply border rounded-lg mb-3 p-2 bg-white; }
+    table.responsive-cards td { @apply flex items-center justify-between gap-3 border-0 px-2 py-1.5 text-sm text-right; }
+    table.responsive-cards td::before { content: attr(data-label); @apply text-xs font-semibold uppercase tracking-wide text-gray-500 text-left; }
+    table.responsive-cards td:not([data-label])::before { content: none; }
+  }
+  .dark body { background: hsl(var(--background)); }
+  .dark .medical-card, .dark .bg-white { background-color: hsl(var(--card)); color: hsl(var(--card-foreground)); }
+  .dark .bg-gray-50 { background-color: hsl(var(--muted)); }
+  .dark .text-gray-500, .dark .text-gray-600 { color: hsl(var(--muted-foreground)); }
+  .dark .text-gray-700, .dark .text-medical-dark { color: hsl(var(--foreground)); }
+  .dark .border-gray-200, .dark .border-gray-300 { border-color: hsl(var(--border)); }
+  .dark table.responsive-cards tr { background-color: hsl(var(--card)); }
+  .dark input, .dark select, .dark textarea { background-color: hsl(var(--background)); color: hsl(var(--foreground)); }
+}

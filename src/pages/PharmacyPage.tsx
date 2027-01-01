@@ -65,7 +65,7 @@ export default function PharmacyPage() {
         <div className="bg-white rounded-lg p-6 shadow flex-1 min-w-[320px]">
           <span className="font-semibold text-lg mb-4 block">Medicine Inventory</span>
           <div className="overflow-x-auto w-full">
-            <table className="w-full text-left border-separate rounded-lg min-w-[520px]">
+            <table className="w-full text-left border-separate rounded-lg min-w-[520px] responsive-cards">
               <thead>
                 <tr>
                   <th className="py-3 px-4 bg-gray-50">Name</th>
@@ -77,19 +77,19 @@ export default function PharmacyPage() {
               </thead>
               <tbody>
                 {medicines.map((med) => (
-                  <tr key={med.id} className="border-t hover:bg-gray-50 transition">
-                    <td className="py-2 px-4">{med.name}</td>
-                    <td className="py-2 px-4">{med.dosage}</td>
-                    <td className="py-2 px-4">{med.stock}</td>
+                  <tr key={med.id} className={`border-t hover:bg-gray-50 transition ${med.stock === 0 ? "bg-red-50 dark:bg-red-950/20" : med.stock < 50 ? "bg-amber-50 dark:bg-amber-950/20" : ""}`}>
+                    <td data-label="Name" className="py-2 px-4">{med.name}</td>
+                    <td data-label="Dosage" className="py-2 px-4">{med.dosage}</td>
+                    <td data-label="Stock" className="py-2 px-4">{med.stock}</td>
                     <td className="py-2 px-4">
                       <Badge
                         className="whitespace-nowrap px-3 py-1"
                         variant={med.status === "In Stock" ? "default" : "secondary"}
                       >
-                        {med.status}
+                        {med.status}{med.stock === 0 ? " — reorder" : med.stock < 50 ? " — low" : ""}
                       </Badge>
                     </td>
-                    <td className="py-2 px-4">{med.supplier}</td>
+                    <td data-label="Supplier" className="py-2 px-4">{med.supplier}</td>
                   </tr>
                 ))}
               </tbody>

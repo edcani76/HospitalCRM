@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Receipt, FileText, Clock, ChartBar } from 'lucide-react';
 import { labReports, patients } from '@/data/sampleData';
 import { useAuth } from '@/contexts/AuthContext';
+import NeedsYou from '@/components/ui/NeedsYou';
 
 const LabDashboard: React.FC = () => {
   const { authState } = useAuth();
@@ -27,24 +28,32 @@ const LabDashboard: React.FC = () => {
         subtitle={`Welcome, ${authState.user?.name}`}
       />
       
+      <NeedsYou roleLabel="Lab Technician" items={[
+        { label: 'Pending reports', count: pendingReports, detail: 'Reports in the lab queue', href: '/lab-reports', severity: 'high' },
+      ]} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatsCard
           title="Reports Generated"
+          href="/lab-reports"
           value={labReports.length}
           icon={Receipt}
         />
         <StatsCard
           title="Tests Completed"
+          href="/lab-reports"
           value={labReports.length + 2} // Just for demo, normally this would be different
           icon={FileText}
         />
         <StatsCard
           title="Pending Reports"
+          href="/lab-reports"
+          attention="Needs action"
           value={pendingReports}
           icon={Clock}
         />
         <StatsCard
           title="Monthly Tests"
+          href="/lab-reports"
           value={labReports.length + 8} // Just for demo
           icon={ChartBar}
         />

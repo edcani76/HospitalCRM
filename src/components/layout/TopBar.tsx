@@ -1,7 +1,7 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { Bell, Search, Settings, User } from 'lucide-react';
+import { Bell, Moon, Search, Settings, Sun, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -15,9 +15,15 @@ import {
 const TopBar: React.FC = () => {
   const { authState, logout } = useAuth();
   const { user } = authState;
+  const [dark, setDark] = useState(() => typeof window !== 'undefined' && localStorage.getItem('vitacare-theme') === 'dark');
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('vitacare-theme', dark ? 'dark' : 'light');
+  }, [dark]);
+  const roleLabel = user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : '';
 
   return (
-    <header className="bg-white border-b border-gray-200 py-3 px-4 md:px-6 flex items-center justify-between">
+    <header className="bg-white dark:bg-card border-b border-gray-200 dark:border-border py-3 px-4 md:px-6 flex items-center justify-between">
       <div className="flex items-center space-x-4">
         {/* Removed system title */}
       </div>
@@ -34,6 +40,9 @@ const TopBar: React.FC = () => {
           <Search className="absolute left-3 text-gray-400" size={18} />
         </div>
         
+        <Button variant="ghost" size="icon" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'} onClick={() => setDark(d => !d)}>
+          {dark ? <Sun size={20} /> : <Moon size={20} />}
+        </Button>
         {/* Notifications */}
         <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
           <Bell size={20} />
@@ -55,13 +64,14 @@ const TopBar: React.FC = () => {
               <div className="h-8 w-8 rounded-full bg-medical-primary text-white flex items-center justify-center">
                 <User size={18} />
               </div>
-              <span className="font-medium text-sm hidden md:inline">
-                {user?.name || 'User'}
+              <span className="hidden md:flex flex-col items-start leading-tight">
+                <span className="font-medium text-sm">{user?.name || 'User'}</span>
+                {roleLabel && <span className="text-[11px] text-gray-500 dark:text-muted-foreground">{roleLabel}</span>}
               </span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{user?.name || 'My Account'}{roleLabel ? ` · ${roleLabel}` : ''}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <User className="mr-2 h-4 w-4" />
