@@ -17,7 +17,7 @@ const TopBar: React.FC = () => {
   const { user } = authState;
 
   return (
-    <header className="bg-white border-b border-gray-200 py-3 px-6 flex items-center justify-between">
+    <header className="bg-white border-b border-gray-200 py-3 px-4 md:px-6 flex items-center justify-between">
       <div className="flex items-center space-x-4">
         {/* Removed system title */}
       </div>
@@ -28,19 +28,20 @@ const TopBar: React.FC = () => {
           <input
             type="text"
             placeholder="Search..."
+            aria-label="Search"
             className="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-medical-primary focus:border-transparent"
           />
           <Search className="absolute left-3 text-gray-400" size={18} />
         </div>
         
         {/* Notifications */}
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
           <Bell size={20} />
           <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
         </Button>
         
         {/* Settings */}
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" aria-label="Settings">
           <Settings size={20} />
         </Button>
         

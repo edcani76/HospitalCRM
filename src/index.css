@@ -135,3 +135,23 @@
     @apply bg-gray-50;
   }
 }
+
+/* UI UX Pro Max polish (presentation only) */
+@layer base {
+  html { overflow-x: clip; }
+  body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  table { font-variant-numeric: tabular-nums; }
+  img, svg, video { max-width: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+@layer components {
+  .medical-card { @apply p-4 md:p-6; }
+  @media (max-width: 767px) {
+    .medical-table th, .medical-table td { @apply px-2 py-2 text-xs; }
+    .page-title { @apply text-xl mb-4; }
+    .section-title { @apply text-lg mb-3; }
+  }
+}

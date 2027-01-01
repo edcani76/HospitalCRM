@@ -26,7 +26,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
       <div className="flex justify-between items-start">
         <div>
           <p className="text-sm font-medium text-gray-500">{title}</p>
-          <p className="text-2xl font-bold text-medical-dark mt-1">{value}</p>
+          <p className="text-2xl font-bold text-medical-dark mt-1 tabular-nums">{value}</p>
           
           {trend && (
             <div className="flex items-center mt-2">
@@ -43,7 +43,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
           )}
         </div>
         
-        <div className="p-3 rounded-full bg-medical-light">
+        <div className="p-3 rounded-full bg-medical-light shrink-0" aria-hidden="true">
           <Icon className="h-5 w-5 text-medical-primary" />
         </div>
       </div>

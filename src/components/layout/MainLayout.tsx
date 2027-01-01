@@ -19,14 +19,14 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
     <div className="flex h-screen overflow-hidden">
       {/* Sidebar (fixed width, full height) */}
-      <aside className="w-64 h-full bg-white border-r">
+      <aside className="w-16 md:w-64 shrink-0 h-full bg-white border-r">
         <SideNav />
       </aside>
 
       {/* Main content */}
-      <div className="flex flex-col flex-1 overflow-hidden">
+      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         <TopBar />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 bg-gray-50">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 bg-gray-50">
           <div className="container mx-auto">
             {children}
           </div>

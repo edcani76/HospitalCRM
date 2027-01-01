@@ -105,7 +105,7 @@ const SideNav: React.FC = () => {
   
   return (
     // // <aside className="w-64 bg-white border-r border-gray-200 hidden md:block">
-    // <aside className="w-64 h-full bg-white border-r border-gray-200 flex flex-col">
+    // <aside className="w-full h-full bg-white border-r border-gray-200 flex flex-col" aria-label="Primary">
     //   <div className="flex flex-col h-full">
     //     {/* Removed system title */}
         
@@ -114,7 +114,7 @@ const SideNav: React.FC = () => {
     //       <p className="font-medium text-medical-dark capitalize">{user?.role}</p>
     //     </div>
         
-    //     <nav className="flex-1 px-4 py-4 overflow-y-auto">
+    //     <nav className="flex-1 px-2 md:px-4 py-4 overflow-y-auto">
     //       <ul className="space-y-1">
     //         {getMenuItems().map((item, index) => (
     //           <li key={index}>
@@ -136,27 +136,29 @@ const SideNav: React.FC = () => {
     //     </nav>
     //   </div>
     // </aside>
-    <aside className="w-64 h-full bg-white border-r border-gray-200 flex flex-col">
-  <div className="px-6 py-5 border-b border-gray-200">
+    <aside className="w-full h-full bg-white border-r border-gray-200 flex flex-col" aria-label="Primary">
+  <div className="hidden md:block px-6 py-5 border-b border-gray-200">
     <p className="text-sm text-gray-500">Logged in as</p>
     <p className="text-base font-semibold text-medical-dark capitalize">{user?.role}</p>
   </div>
 
-  <nav className="flex-1 px-4 py-4 overflow-y-auto">
+  <nav className="flex-1 px-2 md:px-4 py-4 overflow-y-auto">
     <ul className="space-y-2">
       {getMenuItems().map((item, index) => (
         <li key={index}>
           <Link
             to={item.path}
+            aria-label={item.name}
+            title={item.name}
             className={cn(
-              "flex items-center space-x-4 px-4 py-3 rounded-md text-sm font-medium transition-colors duration-150",
+              "flex items-center justify-center md:justify-start space-x-0 md:space-x-4 px-2 md:px-4 py-3 min-h-[44px] rounded-md text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-medical-primary",
               isActive(item.path)
                 ? "bg-blue-600 text-white"
                 : "text-gray-700 hover:bg-gray-100"
             )}
           >
-            <item.icon size={24} />
-            <span>{item.name}</span>
+            <item.icon size={24} aria-hidden="true" />
+            <span className="hidden md:inline">{item.name}</span>
           </Link>
         </li>
       ))}

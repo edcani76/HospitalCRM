@@ -80,7 +80,7 @@ const AIChatAssistant: React.FC = () => {
             {!isOpen && (
                 <button
                     onClick={() => setIsOpen(true)}
-                    className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center text-white hover:scale-110 z-50"
+                    className="fixed bottom-6 right-6 w-14 h-14 bg-medical-primary rounded-full shadow-lg hover:shadow-xl transition-shadow duration-300 flex items-center justify-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-medical-primary z-50"
                     aria-label="Open AI Assistant"
                 >
                     <MessageCircle className="w-6 h-6" />
@@ -89,9 +89,9 @@ const AIChatAssistant: React.FC = () => {
 
             {/* Chat Window */}
             {isOpen && (
-                <div className="fixed bottom-6 right-6 w-96 h-[500px] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden z-50 border border-gray-200">
+                <div className="fixed bottom-6 right-6 w-[calc(100vw-3rem)] max-w-96 h-[500px] max-h-[calc(100dvh-3rem)] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden z-50 border border-gray-200">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 flex items-center justify-between">
+                    <div className="bg-medical-primary text-white p-4 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             <Bot className="w-6 h-6" />
                             <div>
